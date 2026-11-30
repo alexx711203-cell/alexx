@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Contraseñas Seguras</title>
+    <link rel="stylesheet" href="c.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Generador de Contraseñas</h1>
+            <p>Crea claves seguras y consulta tu historial local</p>
+        </header>
+
+        <!-- Display de contraseña y botones principales -->
+        <section class="password-display">
+            <input type="text" id="password-output" readonly aria-label="Contraseña generada">
+            <div class="action-buttons">
+                <button id="copy-btn" title="Copiar contraseña">Copiar</button>
+                <button id="regenerate-btn" title="Generar nueva">Regenerar</button>
+            </div>
+        </section>
+
+        <!-- Indicador de fortaleza -->
+        <section class="strength-section">
+            <div class="strength-header">
+                <span>Seguridad:</span>
+                <span id="strength-text">Fuerte</span>
+            </div>
+            <div class="strength-bar-bg">
+                <div id="strength-bar" class="strength-bar"></div>
+            </div>
+        </section>
+
+        <!-- Controles de configuración -->
+        <section class="controls">
+            <div class="control-group slider-group">
+                <div class="label-row">
+                    <label for="length-slider">Longitud de caracteres</label>
+                    <span id="length-value">16</span>
+                </div>
+                <input type="range" id="length-slider" min="8" max="32" value="16">
+            </div>
+
+            <div class="checkbox-grid">
+                <label class="checkbox-item">
+                    <input type="checkbox" id="include-lowercase" checked>
+                    <span>Minúsculas (a-z)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="include-uppercase" checked>
+                    <span>Mayúsculas (A-Z)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="include-numbers" checked>
+                    <span>Números (0-9)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="include-symbols" checked>
+                    <span>Símbolos (!@#$...)</span>
+                </label>
+            </div>
+
+            <button id="save-btn" class="primary-btn">Guardar en el Registro</button>
+        </section>
+
+        <!-- Registro / Historial -->
+        <section class="history-section">
+            <div class="history-header">
+                <h2>Registro de Contraseñas</h2>
+                <button id="clear-history-btn" class="danger-link">Borrar todo</button>
+            </div>
+            <ul id="history-list" class="history-list">
+                <!-- Los elementos se insertan dinámicamente con JS -->
+            </ul>
+        </section>
+    </main>
+
+    <script src="c.js"></script>
+</body>
+</html>
